@@ -9,14 +9,12 @@ def solve(s):
 
 def check(s, k):
     for i in range(k):
-        ci = i
         vis = set()
-        while ci < len(s):
-            if s[ci] != "?":
-                vis.add(s[ci])
+        for j in range(i, len(s), k):
+            if s[j] != "?":
+                vis.add(s[j])
                 if len(vis) > 1:
                     return False
-            ci += k
     return True
 
 def part1():
