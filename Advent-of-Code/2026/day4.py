@@ -1,45 +1,37 @@
 with open("2026/input4.txt") as f:
     l = [line.strip() for line in f]
-pos  = "roygbv"
 
-def val(cs, s):
-    if not cs:
-        return 0
-    ci = 0
-    for i in range(len(s)):
-        if ci == len(cs):
-            ci = 0
-        if s[i] != cs[ci] and s[i] != "?":
-            return 0
-        ci += 1
-    return 1
+def solve(l):
+    ops = 0
+    for s in l:
+        best = len(s)
+        for k in range(1, len(s)):
+            if check(s, k):
+                best = k
+                break
+        ops += best
+    return ops
 
-def rec(subs, ind, s):
-    if val(subs, s):
-        return 0
-    if ind == len(s):
-        return float("inf")
-    res = float("inf")
-    for c in pos:
-        news = subs + c
-        if len(news) - 1 == ind and (news[-1] != s[ind] and s[ind] != "?"):
-            continue
-        res = min(res, 1 + rec(news, ind + 1, s))             
-    return res
+def check(s, n):
+    for i in range(n):
+        ci = i
+        vis = set()
+        while ci < len(s):
+            if s[ci] != "?":
+                vis.add(s[ci])
+                if len(vis) > 1:
+                    return False
+            ci += n
+    return True
 
 def part1():
-    ops = 0
-    count = 0
-    for s in l:
-        print(count, ops)
-        ops += rec("", 0, s)
-        count += 1
+    ops = solve(l)
     return ops
 
 def part2():
-    s = "".join(l)
-    ops = rec("", 0, s)
+    newl = ["".join(l)]
+    ops = solve(newl)
     return ops
 
 print(f"Part 1: {part1()}")
-# print(f"Part 2: {part2()}")
+print(f"Part 2: {part2()}")
