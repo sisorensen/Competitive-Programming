@@ -1,4 +1,4 @@
-from z3 import Int, Solver, sat, Abs, Real
+from z3 import Solver, sat, Real
 
 with open("2026/input7.txt") as f:
     l = [line.strip() for line in f]
